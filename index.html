@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FOR MY LOVEEEE 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+font-family:'Comic Sans MS',cursive;
+text-align:center;
+color:#ff2e88;
+overflow-x:hidden;
+background: radial-gradient(circle at 50% 50%, #ffd6e7, #ffeaf4);
+animation: glow 8s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+0%{background: radial-gradient(circle at 50% 50%, #ffd6e7, #ffeaf4);}
+50%{background: radial-gradient(circle at 50% 50%, #ffeaf4, #ffd6e7);}
+100%{background: radial-gradient(circle at 50% 50%, #ffd6e7, #ffeaf4);}
+}
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background: linear-gradient(90deg,#ff8ec7,#ff2e88);
+padding:12px 0;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+z-index:2000;
+}
+
+.navbar button{
+margin:0 6px;
+padding:10px 16px;
+border:none;
+background:white;
+color:#ff2e88;
+border-radius:20px;
+cursor:pointer;
+font-size:14px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.navbar button:hover{
+background:#ffe3f1;
+transform:scale(1.1);
+}
+
+.container{
+max-width:700px;
+margin:110px auto 40px;
+padding:0 20px;
+}
+
+.section{
+background:white;
+padding:35px;
+margin:40px 0;
+border-radius:25px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+display:none;
+opacity:0;
+transform:translateX(100%);
+transition:0.8s;
+}
+
+.section.active{
+display:block;
+opacity:1;
+transform:translateX(0);
+}
+
+h1{
+font-size:40px;
+background: linear-gradient(90deg,#ff2e88,#ff9dcf);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+h2{margin-bottom:20px;}
+
+ul{text-align:left;max-width:400px;margin:auto;font-size:18px;}
+
+li{margin:8px 0;transition:0.3s;position:relative;}
+
+li::after{
+content:"💖";
+position:absolute;
+right:-30px;
+opacity:0;
+transition:0.3s;
+}
+
+li:hover{transform:scale(1.1);color:#ff6090;}
+li:hover::after{opacity:1;right:-10px;}
+
+button.actionBtn{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{background:#ff2e88;color:white;}
+#no{background:#555;color:white;position:absolute;}
+
+#result{font-size:24px;margin-top:20px;}
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+color:#ff2e88;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+.cursorHeart{
+position:absolute;
+font-size:20px;
+pointer-events:none;
+animation:floatUp 2s linear forwards;
+}
+
+@keyframes floatUp{
+0%{opacity:1;transform:translateY(0);}
+100%{opacity:0;transform:translateY(-100px);}
+}
+
+#typedMessage{
+font-size:20px;
+max-width:500px;
+margin:auto;
+min-height:100px;
+}
+
+.envelope{
+width:220px;
+height:140px;
+background:#ff8fb8;
+margin:40px auto;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.flap{
+position:absolute;
+width:0;
+height:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-bottom:80px solid #ff2e88;
+top:-80px;
+left:0;
+transition:0.6s;
+}
+
+.envelope.open .flap{transform:rotateX(180deg);}
+
+.letterInside{
+position:absolute;
+background:white;
+width:200px;
+height:120px;
+top:10px;
+left:10px;
+padding:10px;
+border-radius:8px;
+font-size:14px;
+opacity:0;
+transition:0.6s;
+}
+
+.envelope.open .letterInside{
+opacity:1;
+transform:translateY(-20px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('why')">Why I Love You</button>
+<button onclick="showSection('message')">Message</button>
+<button onclick="showSection('question')">Question 💘</button>
+<button onclick="showSection('letterSection')">Love Letter 💌</button>
+<button onclick="showSection('forever')">Final Surprise 🎆</button>
+<button onclick="showSection('hug')">Virtual Hug 🤗</button>
+
+</div>
+
+<div class="container">
+
+<div id="home" class="section active">
+<h1>Hi my loveee 💌</h1>
+<p id="typedMessage"></p>
+</div>
+
+<div id="why" class="section">
+<h2>Why I Love You 💖</h2>
+<ul>
+<li>you always make me smile</li>
+<li>you care about me</li>
+<li>you make every day special</li>
+<li>you are the sweetest person ever</li>
+<li>you make me feel loved</li>
+</ul>
+</div>
+
+<div id="message" class="section">
+<h2>Message For You ✉️</h2>
+<p>you mean more to me than words can explain.. I LOVEEEE YOUUU ❤️</p>
+</div>
+
+<div id="question" class="section">
+<h2>Do you love me? 🥺</h2>
+<button id="yes" class="actionBtn" onclick="yes()">Yes 💖</button>
+<button id="no" class="actionBtn" onmouseover="run()">No 😢</button>
+<div id="result"></div>
+</div>
+
+<div id="letterSection" class="section">
+<h2>A Letter For You 💌</h2>
+
+<div class="envelope" onclick="openLetter()">
+<div class="flap"></div>
+<div class="letterInside">
+my love ❤️ <br><br>
+i may not always say it perfectly  
+but you mean so much to me  
+thank you for being in my life  
+i love you forever 💖
+</div>
+</div>
+
+<p>click the envelope 💌</p>
+</div>
+
+<div id="forever" class="section">
+<h1>I LOVE YOU FOREVER ❤️</h1>
+<p>no matter what happens… you will always be special to me 💖</p>
+<button onclick="startFireworks()">Click for Surprise 🎆</button>
+</div>
+
+<div id="hug" class="section">
+<h2>Need a hug? 🤗</h2>
+<p>click the button if you need a hug</p>
+<button class="actionBtn" onclick="sendHug()">Send Hug 🤗</button>
+<div id="hugMessage"></div>
+</div>
+
+</div>
+
+<script>
+
+function showSection(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+const messageText="i made this website just for you.. you make my heart happier every day 💖";
+
+let typedIndex=0;
+
+function typeMessage(){
+if(typedIndex<messageText.length){
+document.getElementById("typedMessage").innerHTML+=messageText[typedIndex];
+typedIndex++;
+setTimeout(typeMessage,50);
+}
+}
+
+typeMessage();
+
+function yes(){
+document.getElementById("result").innerHTML="ok ok ok I love you more 💕🥰";
+createHeartExplosion();
+}
+
+function run(){
+let btn=document.getElementById("no");
+let x=Math.random()*(window.innerWidth-btn.offsetWidth);
+let y=Math.random()*(window.innerHeight-btn.offsetHeight);
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+}
+
+function createHeartExplosion(){
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="cursorHeart";
+h.innerHTML="💖";
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+setInterval(function(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},300);
+
+document.addEventListener('mousemove', e=>{
+let h=document.createElement("div");
+h.className="cursorHeart";
+h.innerHTML="💖";
+h.style.left=e.pageX+"px";
+h.style.top=e.pageY+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+});
+
+function openLetter(){
+document.querySelector(".envelope").classList.toggle("open");
+}
+
+function startFireworks(){
+for(let i=0;i<40;i++){
+let spark=document.createElement("div");
+spark.innerHTML="🎆";
+spark.style.position="absolute";
+spark.style.left=Math.random()*window.innerWidth+"px";
+spark.style.top=Math.random()*window.innerHeight+"px";
+spark.style.fontSize=(Math.random()*30+20)+"px";
+spark.style.animation="floatUp 2s linear forwards";
+document.body.appendChild(spark);
+setTimeout(()=>spark.remove(),2000);
+}
+}
+
+function sendHug(){
+document.getElementById("hugMessage").innerHTML="sending you the biggest hug ever 🤗💖";
+
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.className="cursorHeart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+}
+}
+
+</script>
+
+</body>
+</html>
